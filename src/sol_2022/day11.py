@@ -81,8 +81,10 @@ def simulate(monkeys: list[Monkey], rounds: int, relief: bool) -> int:
 
     for _ in range(rounds):
         for monkey in monkeys:
-            while monkey.items:
-                item = monkey.items.pop(0)
+            idx = 0
+            while idx < len(monkey.items):
+                item = monkey.items[idx]
+                idx += 1
                 item = monkey.operation(item)
                 if relief:
                     item //= 3
@@ -95,6 +97,7 @@ def simulate(monkeys: list[Monkey], rounds: int, relief: bool) -> int:
                 )
                 monkeys[target].items.append(item)
                 monkey.inspected += 1
+            monkey.items.clear()
 
     counts = sorted((m.inspected for m in monkeys), reverse=True)
     return counts[0] * counts[1]
