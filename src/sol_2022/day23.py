@@ -43,7 +43,7 @@ def round(elves: set[Point], start_dir: int) -> tuple[set[Point], bool]:
             counts[(x, y)] += 1
             continue
         for i in range(4):
-            dir_name, deltas = DIRECTIONS[(start_dir + i) % 4]
+            _, deltas = DIRECTIONS[(start_dir + i) % 4]
             if all((x + dx, y + dy) not in elves for dx, dy in deltas):
                 dx, dy = deltas[0]
                 target = (x + dx, y + dy)
