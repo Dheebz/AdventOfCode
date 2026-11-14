@@ -44,12 +44,13 @@ class Puzzle(Solution[Data]):
         first, second = map(deque, data)
         seen: set[Data] = set()
         while first and second:
-            state = (tuple(first), tuple(second))
-            # Each subgame has its own history; repeating a state awards that
-            # game immediately to player one, preventing infinite loops.
-            if recursive and state in seen:
-                return 1, first
-            seen.add(state)
+            if recursive:
+                state = (tuple(first), tuple(second))
+                # Each subgame has its own history; repeating a state awards that
+                # game immediately to player one, preventing infinite loops.
+                if state in seen:
+                    return 1, first
+                seen.add(state)
             a, b = first.popleft(), second.popleft()
             if recursive and len(first) >= a and len(second) >= b:
                 winner, _ = self.play(
