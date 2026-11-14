@@ -12,7 +12,7 @@ Stars indicate passing example tests; personal answers stay local.
 | [2015](src/sol_2015/) | 50/50 ⭐ |
 | [2016](src/sol_2016/) | 50/50 ⭐ |
 | [2017](src/sol_2017/) | 50/50 ⭐ |
-| [2018](src/sol_2018/) | 0/50 ⭐ |
+| [2018](src/sol_2018/) | 50/50 ⭐ |
 | [2019](src/sol_2019/) | 0/50 ⭐ |
 | [2020](src/sol_2020/) | 0/50 ⭐ |
 | [2021](src/sol_2021/) | 0/50 ⭐ |
@@ -20,5 +20,5 @@ Stars indicate passing example tests; personal answers stay local.
 | [2023](src/sol_2023/) | 0/50 ⭐ |
 | [2024](src/sol_2024/) | 0/50 ⭐ |
 | [2025](src/sol_2025/) | 0/24 ⭐ |
-| **Total** | **150/524 ⭐** |
+| **Total** | **200/524 ⭐** |
 <!-- aoc-progress:end -->
