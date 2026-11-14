@@ -145,10 +145,12 @@ def decode_message(grid: str, width: int = 5) -> str:
     if not lines:
         return ""
     text = []
-    for start in range(0, len(lines[0]), width):
+    stride = width + 1
+    for start in range(0, len(lines[0]), stride):
         block = tuple(line[start : start + width].ljust(width, ".") for line in lines)
-        letter = CHAR_MAP.get(block, "?")
-        text.append(letter)
+        if all(set(row) == {"."} for row in block):
+            continue
+        text.append(CHAR_MAP.get(block, "?"))
     return "".join(text)
 
 
