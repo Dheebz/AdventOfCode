@@ -73,16 +73,9 @@ def solve_part_one(grid: Grid) -> int:
             return steps
 
 
-def solve_part_two(input_data: object) -> str:
-    """Provide the celebratory message for part two.
-
-    Args:
-        input_data: Unused placeholder input.
-
-    Returns:
-        Fixed string ``"Merry Christmas!"``.
-    """
-    return "Merry Christmas!"
+def solve_part_two(_: Grid) -> None:
+    """AoC 2021 Day 25 has no separate part two answer."""
+    return None
 
 
 class Puzzle(Solution[Grid]):
