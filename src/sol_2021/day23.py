@@ -23,7 +23,7 @@ def parse_input(raw: str) -> list[list[str]]:
         raw: Text defining the hallway and room contents.
 
     Returns:
-        List of room rows from top to bottom.
+        List of rooms (columns) with contents from top to bottom.
     """
     lines = [line.strip() for line in raw.strip().splitlines() if line.strip()]
     room_rows = [[ch for ch in line if ch in "ABCD"] for line in lines[2:-1]]
