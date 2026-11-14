@@ -1,0 +1,84 @@
+# Thin shortcuts around the Python runner and the uv environment.
+# Extra arguments are forwarded to the command. Tasks run from the repo root.
+
+[env]
+PYTHONDONTWRITEBYTECODE = "1"
+RUFF_NO_CACHE = "true"
+
+[tasks.setup]
+description = "Install Python development dependencies from uv.lock"
+run = "uv sync"
+
+[tasks.new]
+description = 'Create a puzzle: mise run new YEAR DAY ["Title of the Puzzle"]'
+run = "uv run python main.py new"
+
+[tasks.solution]
+description = "Run a puzzle: mise run solution YEAR DAY"
+run = "uv run python main.py run"
+
+[tasks.example]
+description = "Run the example: mise run example YEAR DAY"
+run = "uv run python main.py run --example"
+
+[tasks.tests]
+description = "Run tests; optionally append a test path or pytest options"
+run = "uv run pytest"
+
+[tasks."test:framework"]
+description = "Run framework tests"
+run = "uv run pytest test/test_*.py"
+
+[tasks."test:solution"]
+description = "Run solution tests: optionally select YEAR [DAY]"
+run = '''bash -c '
+  set -e
+  if (( $# == 0 )); then
+    shopt -s nullglob
+    paths=(test/sol_*)
+    if [[ ! -d ${paths[0]:-} ]]; then
+      echo "No solution tests found."
+      exit 0
+    fi
+    exec uv run pytest "${paths[@]}"
+  fi
+  if (( $# > 2 )) || [[ ! $1 =~ ^[0-9]{4}$ ]]; then
+    echo "Usage: mise run test:solution [YEAR [DAY]]" >&2
+    exit 2
+  fi
+  year=$1
+  path="test/sol_$year"
+  if (( $# == 2 )); then
+    if [[ ! $2 =~ ^[0-9]{1,2}$ ]] || (( 10#$2 < 1 || 10#$2 > 25 )); then
+      echo "Day must be between 1 and 25." >&2
+      exit 2
+    fi
+    printf -v day "%02d" "$((10#$2))"
+    path="$path/test_day$day.py"
+  fi
+  if [[ ! -e $path ]]; then
+    echo "No solution tests found at $path." >&2
+    exit 1
+  fi
+  exec uv run pytest "$path"
+' --'''
+
+[tasks.lint]
+description = "Check Python code with Ruff"
+run = "uv run ruff check ."
+
+[tasks.format]
+description = "Format Python code with Ruff"
+run = "uv run ruff format ."
+
+[tasks.format-check]
+description = "Check formatting without changing files"
+run = "uv run ruff format --check ."
+
+[tasks.types]
+description = "Check Python types with ty"
+run = "uv run ty check"
+
+[tasks.check]
+description = "Run tests, lint, formatting checks, and type checks"
+depends = ["tests", "lint", "format-check", "types"]
