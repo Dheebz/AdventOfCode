@@ -28,11 +28,13 @@ class Puzzle(Solution[list[int]]):
             for i, computer in enumerate(computers):
                 if computer.halted:
                     raise ValueError("network computer unexpectedly halted")
-                if not computer.inputs:
-                    computer.inputs.append(-1)
-                else:
-                    idle = False
+                had_input = bool(computer.inputs)
                 output = computer.run()
+                if output is None and not computer.halted and not computer.inputs:
+                    computer.inputs.append(-1)
+                    output = computer.run()
+                if had_input:
+                    idle = False
                 if output is not None:
                     idle = False
                     fragments[i].append(output)
