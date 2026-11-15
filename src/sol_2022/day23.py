@@ -17,7 +17,7 @@ DIRECTIONS = [
 ]
 
 
-def round(elves: set[Point], start_dir: int) -> tuple[set[Point], bool]:
+def simulate_round(elves: set[Point], start_dir: int) -> tuple[set[Point], bool]:
     """Execute one round of movement proposals and apply them.
 
     Args:
