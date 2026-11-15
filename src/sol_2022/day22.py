@@ -178,7 +178,6 @@ def build_cube(board: list[str], size: int) -> dict[tuple[int, int], CubeFace]:
 
 def step_cube(
     faces: dict[tuple[int, int], CubeFace],
-    normal_to_face: dict[Vec3, tuple[int, int]],
     center_lookup: dict[tuple[int, int, int], tuple[tuple[int, int], int, int]],
     size: int,
     x: int,
