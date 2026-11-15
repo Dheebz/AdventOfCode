@@ -7,17 +7,16 @@ from src.solution import Solution
 
 def mix(values: list[int], rounds: int = 1) -> list[int]:
     """Mix numbers according to puzzle rules."""
-    items: list[tuple[int, int]] = list(enumerate(values))
-    mixed = items.copy()
+    # Original indices distinguish duplicate values throughout the mixing.
+    mixed = list(range(len(values)))
     length = len(values)
     for _ in range(rounds):
-        for item in items:
+        for item, shift in enumerate(values):
             idx = mixed.index(item)
             mixed.pop(idx)
-            shift = item[1]
             new_idx = (idx + shift) % (length - 1)
             mixed.insert(new_idx, item)
-    return [val for _, val in mixed]
+    return [values[index] for index in mixed]
 
 
 def grove_coordinates(values: list[int]) -> int:
