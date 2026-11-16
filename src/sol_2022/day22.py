@@ -358,7 +358,6 @@ class Puzzle(Solution[Data]):
         )
         faces = build_cube(board, face_size)
 
-        normal_to_face = {f.normal: pos for pos, f in faces.items()}
         center_lookup: dict[tuple[int, int, int], tuple[tuple[int, int], int, int]] = {}
         for fpos, f in faces.items():
             for i in range(face_size):
@@ -381,9 +380,7 @@ class Puzzle(Solution[Data]):
                     center_lookup[(wx, wy, wz)] = (fpos, i, j)
 
         def cube_wrap(x: int, y: int, facing: Facing) -> tuple[int, int, Facing]:
-            return step_cube(
-                faces, normal_to_face, center_lookup, face_size, x, y, facing
-            )
+            return step_cube(faces, center_lookup, face_size, x, y, facing)
 
         x, y, facing = walk(board, parsed_path, cube_wrap, facing_update=True)
         return password(x, y, facing)

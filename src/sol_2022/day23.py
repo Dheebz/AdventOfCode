@@ -114,7 +114,7 @@ class Puzzle(Solution[Data]):
         elves = set(elves)
         start_dir = 0
         for _ in range(10):
-            elves, _ = round(elves, start_dir)
+            elves, _ = simulate_round(elves, start_dir)
             start_dir = (start_dir + 1) % 4
         return bounding_area(elves)
 
@@ -131,7 +131,7 @@ class Puzzle(Solution[Data]):
         start_dir = 0
         rounds = 0
         while True:
-            elves, moved = round(elves, start_dir)
+            elves, moved = simulate_round(elves, start_dir)
             rounds += 1
             if not moved:
                 return rounds
