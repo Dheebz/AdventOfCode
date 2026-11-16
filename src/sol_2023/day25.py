@@ -90,11 +90,6 @@ def solve_part_one(graph: Graph) -> int:
     return size_a * size_b
 
 
-def solve_part_two(input_data: object) -> str:
-    """Return the celebratory message."""
-    return "Merry Christmas!"
-
-
 type Data = Graph
 
 

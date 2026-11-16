@@ -30,11 +30,18 @@ def count_ways(time: int, record: int) -> int:
     Returns:
         Number of hold times whose score exceeds `record`.
     """
-    ways = 0
-    for hold in range(time + 1):
+    # Distance rises until the midpoint, then mirrors the first half.
+    midpoint = time // 2
+    if midpoint * (time - midpoint) <= record:
+        return 0
+    low, high = 0, midpoint
+    while low < high:
+        hold = (low + high) // 2
         if hold * (time - hold) > record:
-            ways += 1
-    return ways
+            high = hold
+        else:
+            low = hold + 1
+    return time - 2 * low + 1
 
 
 def solve_part_one(parsed: tuple[list[int], list[int]]) -> int:
