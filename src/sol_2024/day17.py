@@ -48,7 +48,10 @@ def run_program(a: int, b: int, c: int, program: list[int]) -> list[int]:
             return c
         raise ValueError("Invalid combo operand")
 
-    while 0 <= ip < len(program):
+    if len(program) % 2:
+        raise ValueError("Program must have an even number of integers")
+
+    while 0 <= ip + 1 < len(program):
         opcode = program[ip]
         operand = program[ip + 1]
         if opcode == 0:  # adv
