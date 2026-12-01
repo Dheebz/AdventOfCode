@@ -192,7 +192,7 @@ settings configured again when creating a replacement repository.
 | `mise run format` | Format Python files in place |
 | `mise run format-check` | Check formatting without changing files |
 | `mise run types` | Check types with ty |
-| `mise run check` | Run tests, lint, formatting checks, and type checks |
+| `mise run check [YEAR]` | Run tests, lint, formatting checks, and type checks, optionally for one year |
 
 `mise tasks` lists the commands. Use `--` before forwarded options such as `-v`
 or `--part`. Mise is a thin wrapper; equivalent uv commands work directly:

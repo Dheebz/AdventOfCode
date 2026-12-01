@@ -80,5 +80,28 @@ description = "Check Python types with ty"
 run = "uv run ty check"
 
 [tasks.check]
-description = "Run tests, lint, formatting checks, and type checks"
-depends = ["tests", "lint", "format-check", "types"]
+description = "Run checks, optionally limited to one YEAR"
+run = '''bash -c '
+  set -e
+  if (( $# == 0 )); then
+    mise run tests
+    mise run lint
+    mise run format-check
+    mise run types
+    exit
+  fi
+  if (( $# != 1 )) || [[ ! $1 =~ ^[0-9]{4}$ ]]; then
+    echo "Usage: mise run check [YEAR]" >&2
+    exit 2
+  fi
+  source_path="src/sol_$1"
+  test_path="test/sol_$1"
+  if [[ ! -d $source_path || ! -d $test_path ]]; then
+    echo "Solution and test directories must exist for $1." >&2
+    exit 1
+  fi
+  uv run pytest "$test_path"
+  uv run ruff check "$source_path" "$test_path"
+  uv run ruff format --check "$source_path" "$test_path"
+  uv run ty check "$source_path" "$test_path"
+' --'''
