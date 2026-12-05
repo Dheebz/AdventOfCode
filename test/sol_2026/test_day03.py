@@ -17,9 +17,13 @@ def test_parse() -> None:
             solution.parse(invalid)
 
 
-def test_example() -> None:
+def test_part1() -> None:
     trees = solution.parse(EXAMPLE.read_text(encoding="utf-8"))
     assert solution.part1(trees) == 5
+
+
+def test_part2() -> None:
+    trees = solution.parse(EXAMPLE.read_text(encoding="utf-8"))
     assert solution.part2(trees) == 6
 
 

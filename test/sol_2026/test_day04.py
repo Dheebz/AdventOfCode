@@ -9,9 +9,13 @@ from src.sol_2026.day04 import shortest_pattern, solution
 EXAMPLE = Path(__file__).resolve().parents[2] / "examples/2026/day04.txt"
 
 
-def test_example() -> None:
+def test_part1() -> None:
     data = solution.parse(EXAMPLE.read_text(encoding="utf-8"))
     assert solution.part1(data) == 16
+
+
+def test_part2() -> None:
+    data = solution.parse(EXAMPLE.read_text(encoding="utf-8"))
     assert solution.part2(data) == 29
 
 

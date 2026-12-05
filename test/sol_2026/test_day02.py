@@ -24,9 +24,13 @@ def test_part1_examples(program: str, distance: int) -> None:
     assert solution.part1(solution.parse(program)) == distance
 
 
-def test_example_file() -> None:
+def test_part1() -> None:
     data = solution.parse(EXAMPLE.read_text(encoding="utf-8"))
     assert solution.part1(data) == 16
+
+
+def test_part2() -> None:
+    data = solution.parse(EXAMPLE.read_text(encoding="utf-8"))
     assert solution.part2(data) == 25
 
 
