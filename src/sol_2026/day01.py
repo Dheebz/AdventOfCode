@@ -7,7 +7,6 @@ from collections.abc import Iterable
 
 from src.solution import Solution
 
-
 type Data = Iterable[int]
 
 
