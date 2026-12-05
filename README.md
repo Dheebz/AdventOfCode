@@ -20,5 +20,6 @@ Stars indicate passing example tests; personal answers stay local.
 | [2023](src/sol_2023/) | 50/50 ⭐ |
 | [2024](src/sol_2024/) | 50/50 ⭐ |
 | [2025](src/sol_2025/) | 24/24 ⭐ |
-| **Total** | **524/524 ⭐** |
+| [2026](src/sol_2026/) | 2/24 ⭐ |
+| **Total** | **526/548 ⭐** |
 <!-- aoc-progress:end -->
