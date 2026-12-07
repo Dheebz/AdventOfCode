@@ -13,7 +13,7 @@ def test_part1() -> None:
     assert solution.part1(solution.parse(EXAMPLE.read_text(encoding="utf-8"))) == 6
 
 
-def test_part2_example() -> None:
+def test_part2() -> None:
     data = solution.parse(EXAMPLE.read_text(encoding="utf-8"))
     assert locate(data, {1: (11, 20), 2: (10, 22), 3: (12, 20)}, 7) == (12, 22)
     assert solution.part2(data) is None
