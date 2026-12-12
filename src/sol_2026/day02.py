@@ -1,7 +1,5 @@
 """2026 Day 2: Fulminating Farmland."""
 
-from collections import Counter
-
 from src.solution import Solution
 
 WAYPOINTS = "roygbv"
@@ -33,11 +31,11 @@ class Puzzle(Solution[str]):
 
         Each move loses its backwards gap from the maximum of six steps.
         Grouping equal colours and visiting groups backwards from red minimizes
-        the sum of those gaps, even when some colours are absent.
+        the sum of those gaps to the backward distance of the farthest group.
         """
-        counts = Counter(data)
-        program = "".join(colour * counts[colour] for colour in "rvbgyo")
-        return self.part1(program)
+        backwards = WAYPOINTS[:1] + WAYPOINTS[:0:-1]
+        gap = max((backwards.index(colour) for colour in data), default=0)
+        return len(WAYPOINTS) * len(data) - gap
 
 
 solution = Puzzle(year=2026, day=2, title="Fulminating Farmland")

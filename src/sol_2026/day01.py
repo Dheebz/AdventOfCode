@@ -1,4 +1,4 @@
-"""Advent of Code 2026 Day 01: Dusty Shed."""
+"""2026 Day 1: Dusty Shed."""
 
 import math
 from collections import Counter
@@ -46,8 +46,9 @@ class Puzzle(Solution[Data]):
         Returns:
             Product of the selected values.
         """
+        if size <= 0:
+            return 1
         keys = [val for val, _ in Counter(data).most_common()[-size:]]
-        print(keys)
         return math.prod(keys)
 
 

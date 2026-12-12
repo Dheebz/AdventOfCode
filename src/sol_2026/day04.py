@@ -1,4 +1,4 @@
-"""2026 Day 4: find short repeating patterns in damaged barcodes."""
+"""2026 Day 4: Perilous Pier."""
 
 from src.solution import Solution
 
