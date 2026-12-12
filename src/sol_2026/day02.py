@@ -1,7 +1,5 @@
 """2026 Day 2: Fulminating Farmland."""
 
-from collections import Counter
-
 from src.solution import Solution
 
 WAYPOINTS = "roygbv"
@@ -35,9 +33,10 @@ class Puzzle(Solution[str]):
         Grouping equal colours and visiting groups backwards from red minimizes
         the sum of those gaps, even when some colours are absent.
         """
-        counts = Counter(data)
-        program = "".join(colour * counts[colour] for colour in "rvbgyo")
-        return self.part1(program)
+        # Backward gaps telescope to the gap of the last group from red.
+        # The optimal last group is the first present colour clockwise from red.
+        gap = max(((-WAYPOINTS.index(colour)) % len(WAYPOINTS) for colour in set(data)), default=0)
+        return len(WAYPOINTS) * len(data) - gap
 
 
 solution = Puzzle(year=2026, day=2, title="Fulminating Farmland")

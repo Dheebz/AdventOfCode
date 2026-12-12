@@ -1,4 +1,4 @@
-"""2026 Day 5: explore the fancy microwave's reachable values."""
+"""2026 Day 5: Rhythmic Factory."""
 
 import re
 

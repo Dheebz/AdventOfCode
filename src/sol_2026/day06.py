@@ -1,4 +1,4 @@
-"""2026 Day 6: locate lights in the tangled airfield grid."""
+"""2026 Day 6: Obscured Airfield."""
 
 from collections import deque
 from math import isqrt
