@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import pytest
+
 from src.sol_2026.day10 import solution
 
 EXAMPLE = Path(__file__).resolve().parents[2] / "examples/2026/day10.txt"
@@ -24,3 +26,10 @@ def test_robots_can_follow_into_vacated_tiles() -> None:
 def test_blocked_robot_stops_its_followers() -> None:
     (region,) = solution.parse(".@@@#\n")
     assert region.broadcast(region.robots, 2) == region.robots
+
+
+def test_individual_routes_can_have_no_broadcast_solution() -> None:
+    data = solution.parse("@S#S@")
+    assert solution.part1(data) == 2
+    with pytest.raises(ValueError, match="no shared command sequence"):
+        solution.part2(data)

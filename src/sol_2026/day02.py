@@ -31,11 +31,10 @@ class Puzzle(Solution[str]):
 
         Each move loses its backwards gap from the maximum of six steps.
         Grouping equal colours and visiting groups backwards from red minimizes
-        the sum of those gaps, even when some colours are absent.
+        the sum of those gaps to the backward distance of the farthest group.
         """
-        # Backward gaps telescope to the gap of the last group from red.
-        # The optimal last group is the first present colour clockwise from red.
-        gap = max(((-WAYPOINTS.index(colour)) % len(WAYPOINTS) for colour in set(data)), default=0)
+        backwards = WAYPOINTS[:1] + WAYPOINTS[:0:-1]
+        gap = max((backwards.index(colour) for colour in data), default=0)
         return len(WAYPOINTS) * len(data) - gap
 
 
